@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Krishna Tadi — Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #1a4f8b;
+      --primary-dark: #0d3a6e;
+      --primary-light: #2563a8;
+      --accent: #1e5ea6;
+      --bg-sidebar: #1a4f8b;
+      --text-dark: #1a1a2e;
+      --text-light: #ffffff;
+      --text-muted: #4a5568;
+      --border-color: #e2e8f0;
+      --section-title: #1a4f8b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f0f2f5;
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .resume-page {
+      max-width: 850px;
+      margin: 20px auto;
+      background: #fff;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 1120px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    /* =========== HEADER =========== */
+    .header {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+      color: white;
+      text-align: center;
+      padding: 32px 24px 24px;
+    }
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.95;
+      margin-bottom: 10px;
+    }
+    .header .tagline {
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .header .tagline span { white-space: nowrap; }
+    .header .tagline .sep { opacity: 0.5; }
+
+    /* =========== SIDEBAR =========== */
+    .sidebar {
+      background: var(--bg-sidebar);
+      color: white;
+      padding: 24px 20px 32px;
+    }
+    .sidebar .section { margin-bottom: 24px; }
+    .sidebar .section-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar .section-title .icon {
+      width: 22px; height: 22px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    /* Contact Info */
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .contact-item .ci-icon {
+      width: 18px; height: 18px;
+      min-width: 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem;
+      margin-top: 1px;
+    }
+    .contact-item a {
+      color: white;
+      text-decoration: none;
+    }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* Education */
+    .edu-school {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .edu-degree {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      margin-bottom: 2px;
+    }
+    .edu-status {
+      font-size: 0.72rem;
+      font-style: italic;
+      opacity: 0.8;
+    }
+    .edu-grad {
+      font-size: 0.75rem;
+      margin-top: 4px;
+    }
+    .edu-grad strong { font-weight: 800; font-size: 0.85rem; }
+
+    /* Skills */
+    .skills-list {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 0.78rem;
+      line-height: 1.7;
+    }
+    .skills-list li { margin-bottom: 1px; }
+
+    /* Certifications */
+    .cert-list {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 0.73rem;
+      line-height: 1.6;
+    }
+    .cert-list li { margin-bottom: 5px; }
+
+    /* =========== MAIN CONTENT =========== */
+    .main-content {
+      padding: 24px 28px 32px;
+    }
+    .main-content .section { margin-bottom: 22px; }
+    .main-content .section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--section-title);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+    }
+    .main-content .section-title .icon {
+      width: 22px; height: 22px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem;
+    }
+
+    /* Profile */
+    .profile-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Projects */
+    .project { margin-bottom: 14px; }
+    .project-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .project-name::before {
+      content: '●';
+      color: var(--primary);
+      font-size: 0.7rem;
+    }
+    .project-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 3px 0 4px 16px;
+      line-height: 1.5;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      color: var(--primary);
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 500;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .project-link::before {
+      content: '🔗';
+      font-size: 0.7rem;
+    }
+
+    /* Achievements */
+    .achieve-list {
+      list-style: disc;
+      padding-left: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .achieve-list li { margin-bottom: 4px; }
+
+    /* Additional Info */
+    .additional-list {
+      list-style: disc;
+      padding-left: 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .additional-list li { margin-bottom: 4px; }
+
+    /* =========== PRINT =========== */
+    @media print {
+      body { background: white; }
+      .resume-page {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+
+    /* =========== RESPONSIVE =========== */
+    @media (max-width: 700px) {
+      .resume-page {
+        grid-template-columns: 1fr;
+        margin: 0;
+        border-radius: 0;
+      }
+      .header h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="resume-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Sai Krishna Tadi</h1>
+    <h2>B.Tech CSE (AI) Student</h2>
+    <div class="tagline">
+      <span>AI Enthusiast</span>
+      <span class="sep">|</span>
+      <span>Software Developer</span>
+      <span class="sep">|</span>
+      <span>Problem Solver</span>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Contact -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">👤</span> Contact Info
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">📞</span>
+        <a href="tel:+919491577746">9491577746</a>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">🔗</span>
+        <a href="https://www.linkedin.com/in/sai-krishna-tadi-b2966932a/" target="_blank">linkedin.com/in/sai-krishna-tadi-b2966932a</a>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">🐙</span>
+        <a href="https://github.com/saikrishna9866-dot" target="_blank">github.com/saikrishna9866-dot</a>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">✉️</span>
+        <a href="mailto:saikrishnatadi3@gmail.com">saikrishnatadi3@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="ci-icon">📍</span>
+        <span>India</span>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">🎓</span> Education
+      </div>
+      <div class="edu-school">Pragati Engineering College</div>
+      <div class="edu-degree">B.Tech – Computer Science Engineering (Artificial Intelligence)</div>
+      <div class="edu-status">Currently Pursuing</div>
+      <div class="edu-grad">Expected Graduation: <strong>2028</strong></div>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">⚡</span> Skills
+      </div>
+      <ul class="skills-list">
+        <li>Python</li>
+        <li>Java</li>
+        <li>C</li>
+        <li>SQL</li>
+        <li>Data Structures</li>
+        <li>Prompt Engineering</li>
+        <li>Generative AI</li>
+        <li>Web Development</li>
+        <li>Git &amp; GitHub</li>
+        <li>Problem Solving</li>
+      </ul>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">📜</span> Certifications
+      </div>
+      <ul class="cert-list">
+        <li>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</li>
+        <li>NPTEL – Introduction to Quantum Computing: Quantum Algorithms and Qiskit</li>
+        <li>Generative Art &amp; Animation with Prompt Engineering</li>
+        <li>Web Innovations with Design Thinking and SDGs</li>
+        <li>AADHRITA HACK24 – Participation</li>
+        <li>SRUJANA 2026 – State Level Mega Exhibition and Hackathon Participation</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- Profile -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">👤</span> Profile
+      </div>
+      <p class="profile-text">
+        Passionate B.Tech Computer Science Engineering student specializing in Artificial Intelligence with strong interest in Generative AI, software development, and problem solving. Skilled in Python, Java, SQL, Data Structures, and Prompt Engineering. Built AI-assisted web applications and actively participated in hackathons, workshops, and technology innovation programs. Seeking opportunities to apply technical and creative skills in AI and software development roles.
+      </p>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">💻</span> Projects
+      </div>
+
+      <div class="project">
+        <div class="project-name">Fixi-Go</div>
+        <p class="project-desc">AI-assisted service-based web platform developed using modern AI-powered development workflows.</p>
+        <a class="project-link" href="https://fixi-go.vercel.app" target="_blank">fixi-go.vercel.app</a>
+      </div>
+
+      <div class="project">
+        <div class="project-name">StudyStack</div>
+        <p class="project-desc">Smart educational productivity application designed for students.</p>
+        <a class="project-link" href="https://studystack-500ac.web.app" target="_blank">studystack-500ac.web.app</a>
+      </div>
+
+      <div class="project">
+        <div class="project-name">SmartSpend AI</div>
+        <p class="project-desc">AI-powered expense management and financial tracking web application.</p>
+        <a class="project-link" href="https://smartspend-ai-12345.web.app" target="_blank">smartspend-ai-12345.web.app</a>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">🏆</span> Achievements &amp; Participation
+      </div>
+      <ul class="achieve-list">
+        <li>Active participant in multiple Hackathons and Coding Events.</li>
+        <li>Participated in SRUJANA 2026 – State Level Mega Exhibition and Hackathon.</li>
+        <li>Completed various workshops and innovation programs focused on AI, Web Development, and Emerging Technologies.</li>
+        <li>Continuously learning and contributing to personal projects and tech communities.</li>
+      </ul>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="section">
+      <div class="section-title">
+        <span class="icon">ℹ️</span> Additional Information
+      </div>
+      <ul class="additional-list">
+        <li>Strong interest in Artificial Intelligence, Machine Learning, Generative AI, and Full Stack Development.</li>
+        <li>Passionate about developing AI-driven applications, solving real-world problems, and continuously improving technical and problem-solving skills.</li>
+        <li>Committed to learning new technologies and building impactful solutions.</li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
